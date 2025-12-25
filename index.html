@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Navidad</title>
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #container {
+            position: relative;
+            max-width: 100%;
+            max-height: 100%;
+            aspect-ratio: 1 / 1;
+            /* Assuming square image from generation, adjust if needed */
+        }
+
+        #card-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container">
+        <img id="card-image" src="./postal_navidad_personalizada_1766604759784.png" alt="Postal de Navidad">
+        <canvas id="snowCanvas"></canvas>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        const container = document.getElementById('container');
+
+        let width, height;
+        const particles = [];
+        const particleCount = 100;
+
+        function resize() {
+            width = container.clientWidth;
+            height = container.clientHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+
+        window.addEventListener('resize', resize);
+
+        // Wait for image to load to set initial size
+        document.getElementById('card-image').onload = () => {
+            resize();
+            initParticles();
+            animate();
+        };
+
+        class Snowflake {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * -height;
+                this.vy = 1 + Math.random() * 2;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.r = 1 + Math.random() * 2;
+                this.opacity = 0.5 + Math.random() * 0.5;
+            }
+
+            update() {
+                this.y += this.vy;
+                this.x += this.vx;
+
+                if (this.y > height) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            for (let i = 0; i < particleCount; i++) {
+                const flake = new Snowflake();
+                flake.y = Math.random() * height; // Start scattered
+                particles.push(flake);
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        // Fallback if image is already cached/loaded
+        if (document.getElementById('card-image').complete) {
+            resize();
+            initParticles();
+            animate();
+        }
+    </script>
+</body>
+
+</html>

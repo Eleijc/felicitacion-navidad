@@ -1,0 +1,14 @@
+# Plan de Felicitación Navideña
+
+## Objetivo
+Crear una felicitación de Navidad digital para que el usuario la envíe por WhatsApp.
+
+## Cambios Propuestos
+1. **Generación de Imagen**:
+   - Crear una postal digital con el texto "Feliz Navidad" usando IA.
+2. **(Opcional) Animación Web**:
+   - Si el usuario lo desea, crear un archivo HTML/JS con nieve cayendo y un mensaje animado.
+
+## Verificación
+- Revisión visual de la imagen generada.
+- Ejecución local de la animación (si se crea).

@@ -1,0 +1,24 @@
+# Walkthrough: Felicitación Navideña
+
+He creado una felicitación navideña personalizada que incluye una imagen generada por IA y una animación web con efecto de nieve.
+
+## Resultados
+
+### 1. Imagen de la Postal
+Esta es la imagen base generada:
+
+![Postal Navideña](/C:/Users/Administrator/.gemini/antigravity/brain/fa4e1eda-4db1-48f3-8ecf-ee7f1c0e4e9b/postal_navidad_1766599809731.png)
+
+### 2. Animación Web
+He creado una página web ([christmas_card.html](file:///C:/Users/Administrator/.gemini/antigravity/brain/fa4e1eda-4db1-48f3-8ecf-ee7f1c0e4e9b/christmas_card.html)) que añade un efecto de nieve cayendo sobre la postal.
+
+Aquí tienes una grabación de la animación en funcionamiento:
+
+![Animación de Nieve](/C:/Users/Administrator/.gemini/antigravity/brain/fa4e1eda-4db1-48f3-8ecf-ee7f1c0e4e9b/christmas_card_animation_retry_1766600489108.webp)
+
+## Archivos Entregados
+- **Imagen**: `postal_navidad_1766599809731.png`
+- **Animación Web**: [christmas_card.html](file:///C:/Users/Administrator/.gemini/antigravity/brain/fa4e1eda-4db1-48f3-8ecf-ee7f1c0e4e9b/christmas_card.html) (puedes abrir este archivo en cualquier navegador)
+- **Video de Muestra**: `christmas_card_animation_retry_1766600489108.webp` (formato ligero ideal para web)
+
+¡Espero que a tus amigos y familiares les encante! 🎄
